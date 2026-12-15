@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple scene-by-scene voice-over script organizer.">
+  <title>Voiceover Desk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">MASKED-DOOM PROJECT</p>
+        <h1>Voiceover Desk</h1>
+        <p class="sub">Organize scenes, speakers and narration in one place.</p>
+      </div>
+      <button id="exportBtn" class="primary">Export script (.txt)</button>
+    </header>
+
+    <section class="panel">
+      <div class="section-head">
+        <div><h2>Your script</h2><p>Add a scene, choose the speaker, and write the exact line.</p></div>
+        <button id="addBtn">+ Add scene</button>
+      </div>
+      <div id="sceneList" class="scene-list" aria-live="polite"></div>
+      <p id="emptyState" class="empty">No scenes yet. Select “Add scene” to start your script.</p>
+    </section>
+
+    <footer>
+      <span id="sceneCount">0 scenes</span>
+      <span>Drafts are saved in this browser on this device.</span>
+    </footer>
+  </main>
+  <template id="sceneTemplate">
+    <article class="scene">
+      <div class="scene-title">
+        <label class="scene-name-label">Scene title<input class="scene-name" type="text" placeholder="e.g. At the tea shop"></label>
+        <button class="remove danger" type="button" aria-label="Remove scene">Remove</button>
+      </div>
+      <div class="fields">
+        <label>Speaker<input class="speaker" type="text" placeholder="e.g. Best Friend"></label>
+        <label>Voice direction<input class="direction" type="text" placeholder="e.g. Excited, speaking quickly"></label>
+      </div>
+      <label>Dialogue / narration<textarea class="dialogue" rows="3" placeholder="Write the exact line here..."></textarea></label>
+    </article>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>
