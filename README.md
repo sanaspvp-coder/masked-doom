@@ -4,7 +4,8 @@
 
 ## What it does
 
-- Create, rename, and remove scenes.
+- Create, rename, duplicate, reorder, and remove scenes.
+- See a live total word count for dialogue across all scenes.
 - Record a speaker and optional voice direction for each scene.
 - Write dialogue or narration.
 - Automatically save drafts in the current browser.
