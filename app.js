@@ -93,6 +93,17 @@ document.querySelector("#exportBtn").addEventListener("click", () => {
   setStatus("Text script exported.");
 });
 
+document.querySelector("#dialogueExportBtn").addEventListener("click", () => {
+  const scenes = [...list.querySelectorAll(".scene")].map(getData);
+  const lines = scenes.map(scene => scene.dialogue.trim()).filter(Boolean);
+  if (!lines.length) {
+    setStatus("Add dialogue before exporting.", true);
+    return;
+  }
+  downloadFile("voiceover-dialogue-only.txt", lines.join("\\n"), "text/plain;charset=utf-8");
+  setStatus("Dialogue-only script exported without scene or speaker labels.");
+});
+
 document.querySelector("#backupBtn").addEventListener("click", () => {
   const scenes = [...list.querySelectorAll(".scene")].map(getData);
   downloadFile("voiceover-desk-backup.json", JSON.stringify({ version: 1, scenes }, null, 2), "application/json");
