@@ -38,6 +38,7 @@
 
     <footer>
       <span id="sceneCount">0 scenes</span>
+      <span id="wordCount">0 words</span>
       <span id="saveStatus" role="status" aria-live="polite">Ready.</span>
       <span>Drafts stay in this browser on this device.</span>
     </footer>
@@ -46,7 +47,12 @@
     <article class="scene">
       <div class="scene-title">
         <label class="scene-name-label">Scene title<input class="scene-name" type="text" placeholder="e.g. At the tea shop"></label>
-        <button class="remove danger" type="button" aria-label="Remove scene">Remove</button>
+        <div class="scene-actions">
+          <button class="move-up" type="button" aria-label="Move scene up" title="Move up">↑</button>
+          <button class="move-down" type="button" aria-label="Move scene down" title="Move down">↓</button>
+          <button class="duplicate" type="button">Duplicate</button>
+          <button class="remove danger" type="button" aria-label="Remove scene">Remove</button>
+        </div>
       </div>
       <div class="fields">
         <label>Speaker<input class="speaker" type="text" placeholder="e.g. Best Friend"></label>
