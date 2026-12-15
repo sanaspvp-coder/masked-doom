@@ -33,7 +33,7 @@ function save() {
   }
   empty.hidden = scenes.length > 0;
   count.textContent = `${scenes.length} scene${scenes.length === 1 ? "" : "s"}`;
-  const words = scenes.reduce((total, scene) => total + (scene.dialogue.trim().match(/\\S+/g) || []).length, 0);
+  const words = scenes.reduce((total, scene) => total + (scene.dialogue.trim().match(/\S+/g) || []).length, 0);
   wordCount.textContent = `${words} word${words === 1 ? "" : "s"}`;
   refreshSceneControls();
 }
