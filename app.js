@@ -100,7 +100,7 @@ document.querySelector("#dialogueExportBtn").addEventListener("click", () => {
     setStatus("Add dialogue before exporting.", true);
     return;
   }
-  downloadFile("voiceover-dialogue-only.txt", lines.join("\\n"), "text/plain;charset=utf-8");
+  downloadFile("voiceover-dialogue-only.txt", lines.join("\n"), "text/plain;charset=utf-8");
   setStatus("Dialogue-only script exported without scene or speaker labels.");
 });
 
