@@ -19,6 +19,15 @@ Open [Voiceover Desk](https://sanaspvp-coder.github.io/masked-doom/) after GitHu
 
 To run locally, download or clone the repository and open `index.html` in a modern browser. No build tools, server, account, or third-party dependencies are required.
 
+### Publish with GitHub Pages
+
+1. Open **Settings → Pages** in this repository.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Choose branch `main` and folder `/ (root)`, then select **Save**.
+4. Wait for GitHub Pages to finish publishing. The public app URL is `https://sanaspvp-coder.github.io/masked-doom/`.
+
+GitHub Pages must be enabled by a repository administrator before the public app URL will work.
+
 ## Privacy and backups
 
 Your script is stored in browser local storage on the device where you use the app. It is not uploaded to a server by this application. Clearing browser site data can erase drafts, so use **Backup JSON** regularly and keep important exports somewhere safe. Imported JSON replaces the scenes currently shown in the editor.
