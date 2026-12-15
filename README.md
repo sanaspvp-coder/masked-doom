@@ -1,36 +1,40 @@
 # masked-doom — Voiceover Desk
 
-A small, browser-based tool for organizing voice-over scripts scene by scene.
+**Voiceover Desk** is a small, dependency-free browser app for organizing voice-over scripts scene by scene.
 
-## Features
+## What it does
 
-- Add and remove scenes.
-- Give each scene a title.
-- Assign a speaker and optional voice direction.
+- Create, rename, and remove scenes.
+- Record a speaker and optional voice direction for each scene.
 - Write dialogue or narration.
-- Automatically save the draft in the current browser using local storage.
-- Export the script as a plain-text file.
+- Automatically save drafts in the current browser.
+- Export a clean plain-text script.
+- Export and restore a JSON backup.
 
-## Run locally
+## Try it
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern web browser.
-3. Add scenes and write your script.
+Open [Voiceover Desk](https://sanaspvp-coder.github.io/masked-doom/) after GitHub Pages has been enabled for this repository.
 
-No build tools, account, server, or dependencies are required.
+To run locally, download or clone the repository and open `index.html` in a modern browser. No build tools, server, account, or third-party dependencies are required.
 
-## Privacy
+## Privacy and backups
 
-Drafts are stored in the browser on the device where the app is used. The app does not send script content to a server. Clearing the browser's site data may erase saved drafts, so export important work.
+Your script is stored in browser local storage on the device where you use the app. It is not uploaded to a server by this application. Clearing browser site data can erase drafts, so use **Backup JSON** regularly and keep important exports somewhere safe. Imported JSON replaces the scenes currently shown in the editor.
 
-## Project status
+## Development
 
-Early version. Contributions, testing, accessibility improvements, and bug reports are welcome.
+- `index.html` — application structure
+- `styles.css` — responsive styling
+- `app.js` — scene editor, local saving, import and export
+- `CONTRIBUTING.md` — contribution guide
+- `SECURITY.md` — security reporting guidance
+
+A GitHub Actions workflow checks JavaScript syntax on pushes and pull requests to `main`.
 
 ## Contributing
 
-Please open an issue to discuss a significant change before submitting a pull request. Keep changes focused and include clear steps to test them.
+Bug reports and thoughtful contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. When reporting an issue, do not include private scripts or personal information.
 
 ## License
 
-No license has been added yet. Until a license is added, the repository's default copyright rules apply; do not assume the code is licensed for reuse.
+This project is released under the [MIT License](LICENSE).
