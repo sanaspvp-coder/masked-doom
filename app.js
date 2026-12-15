@@ -7,7 +7,7 @@ const storageKey = "voiceover-desk-scenes-v1";
 function readScenes() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-    return Array.isArray(saved) ? saved : [];
+    return Array.isArray(saved) ? saved.filter(item => item && typeof item === "object") : [];
   } catch {
     return [];
   }
@@ -24,17 +24,28 @@ function getData(card) {
 
 function save() {
   const scenes = [...list.querySelectorAll(".scene")].map(getData);
-  localStorage.setItem(storageKey, JSON.stringify(scenes));
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(scenes));
+    setStatus("Saved in this browser.");
+  } catch {
+    setStatus("Could not save locally. Export a backup to keep your work.", true);
+  }
   empty.hidden = scenes.length > 0;
   count.textContent = `${scenes.length} scene${scenes.length === 1 ? "" : "s"}`;
 }
 
+function setStatus(message, warning = false) {
+  const status = document.querySelector("#saveStatus");
+  status.textContent = message;
+  status.dataset.warning = warning ? "true" : "false";
+}
+
 function addScene(data = {}) {
   const card = template.content.firstElementChild.cloneNode(true);
-  card.querySelector(".scene-name").value = data.title || "";
-  card.querySelector(".speaker").value = data.speaker || "";
-  card.querySelector(".direction").value = data.direction || "";
-  card.querySelector(".dialogue").value = data.dialogue || "";
+  card.querySelector(".scene-name").value = typeof data.title === "string" ? data.title : "";
+  card.querySelector(".speaker").value = typeof data.speaker === "string" ? data.speaker : "";
+  card.querySelector(".direction").value = typeof data.direction === "string" ? data.direction : "";
+  card.querySelector(".dialogue").value = typeof data.dialogue === "string" ? data.dialogue : "";
   card.querySelectorAll("input, textarea").forEach(field => field.addEventListener("input", save));
   card.querySelector(".remove").addEventListener("click", () => {
     card.remove();
@@ -44,15 +55,20 @@ function addScene(data = {}) {
   save();
 }
 
-document.querySelector("#addBtn").addEventListener("click", () => addScene());
+function downloadFile(filename, content, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
 
-document.querySelector("#exportBtn").addEventListener("click", () => {
-  const scenes = [...list.querySelectorAll(".scene")].map(getData);
-  if (!scenes.length) {
-    alert("Add at least one scene before exporting.");
-    return;
-  }
-  const output = scenes.map((scene, index) => {
+function scriptText(scenes) {
+  return scenes.map((scene, index) => {
     const heading = scene.title.trim() || `Scene ${index + 1}`;
     const speaker = scene.speaker.trim() || "Unassigned speaker";
     const direction = scene.direction.trim();
@@ -60,17 +76,47 @@ document.querySelector("#exportBtn").addEventListener("click", () => {
       `SCENE ${index + 1} — ${heading}`,
       `Speaker: ${speaker}`,
       direction ? `Voice direction: ${direction}` : "",
-      scene.dialogue.trim(),
-      ""
+      scene.dialogue.trim()
     ].filter(Boolean).join("\n");
-  }).join("\n");
-  const blob = new Blob([output], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "voiceover-script.txt";
-  link.click();
-  URL.revokeObjectURL(url);
+  }).join("\n\n");
+}
+
+document.querySelector("#addBtn").addEventListener("click", () => addScene());
+
+document.querySelector("#exportBtn").addEventListener("click", () => {
+  const scenes = [...list.querySelectorAll(".scene")].map(getData);
+  if (!scenes.length) {
+    setStatus("Add at least one scene before exporting.", true);
+    return;
+  }
+  downloadFile("voiceover-script.txt", scriptText(scenes), "text/plain;charset=utf-8");
+  setStatus("Text script exported.");
+});
+
+document.querySelector("#backupBtn").addEventListener("click", () => {
+  const scenes = [...list.querySelectorAll(".scene")].map(getData);
+  downloadFile("voiceover-desk-backup.json", JSON.stringify({ version: 1, scenes }, null, 2), "application/json");
+  setStatus("JSON backup exported.");
+});
+
+document.querySelector("#importInput").addEventListener("change", async event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const scenes = Array.isArray(parsed) ? parsed : parsed.scenes;
+    if (!Array.isArray(scenes) || !scenes.every(item => item && typeof item === "object")) {
+      throw new Error("The file does not contain a valid scene list.");
+    }
+    list.replaceChildren();
+    scenes.forEach(addScene);
+    save();
+    setStatus(`Imported ${scenes.length} scene${scenes.length === 1 ? "" : "s"}.`);
+  } catch (error) {
+    setStatus(error.message || "Could not import that file.", true);
+  } finally {
+    event.target.value = "";
+  }
 });
 
 readScenes().forEach(addScene);
