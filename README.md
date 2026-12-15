@@ -8,7 +8,8 @@
 - Record a speaker and optional voice direction for each scene.
 - Write dialogue or narration.
 - Automatically save drafts in the current browser.
-- Export a clean plain-text script.
+- Export a formatted plain-text script with scene and speaker labels.
+- Export dialogue-only text without scene headings, speaker names, or voice-direction labels.
 - Export and restore a JSON backup.
 
 ## Try it
