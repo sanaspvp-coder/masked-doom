@@ -1,6 +1,7 @@
 const list = document.querySelector("#sceneList");
 const empty = document.querySelector("#emptyState");
 const count = document.querySelector("#sceneCount");
+const wordCount = document.querySelector("#wordCount");
 const template = document.querySelector("#sceneTemplate");
 const storageKey = "voiceover-desk-scenes-v1";
 
@@ -32,6 +33,17 @@ function save() {
   }
   empty.hidden = scenes.length > 0;
   count.textContent = `${scenes.length} scene${scenes.length === 1 ? "" : "s"}`;
+  const words = scenes.reduce((total, scene) => total + (scene.dialogue.trim().match(/\\S+/g) || []).length, 0);
+  wordCount.textContent = `${words} word${words === 1 ? "" : "s"}`;
+  refreshSceneControls();
+}
+
+function refreshSceneControls() {
+  const cards = [...list.querySelectorAll(".scene")];
+  cards.forEach((card, index) => {
+    card.querySelector(".move-up").disabled = index === 0;
+    card.querySelector(".move-down").disabled = index === cards.length - 1;
+  });
 }
 
 function setStatus(message, warning = false) {
@@ -40,7 +52,7 @@ function setStatus(message, warning = false) {
   status.dataset.warning = warning ? "true" : "false";
 }
 
-function addScene(data = {}) {
+function addScene(data = {}, options = {}) {
   const card = template.content.firstElementChild.cloneNode(true);
   card.querySelector(".scene-name").value = typeof data.title === "string" ? data.title : "";
   card.querySelector(".speaker").value = typeof data.speaker === "string" ? data.speaker : "";
@@ -51,7 +63,21 @@ function addScene(data = {}) {
     card.remove();
     save();
   });
-  list.append(card);
+  card.querySelector(".duplicate").addEventListener("click", () => {
+    const copy = getData(card);
+    addScene(copy, { after: card });
+    setStatus("Scene duplicated.");
+  });
+  card.querySelector(".move-up").addEventListener("click", () => {
+    if (card.previousElementSibling) list.insertBefore(card, card.previousElementSibling);
+    save();
+  });
+  card.querySelector(".move-down").addEventListener("click", () => {
+    if (card.nextElementSibling) list.insertBefore(card.nextElementSibling, card);
+    save();
+  });
+  if (options.after) options.after.after(card);
+  else list.append(card);
   save();
 }
 
