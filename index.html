@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A simple scene-by-scene voice-over script organizer.">
+  <meta name="description" content="A private, browser-based scene-by-scene voice-over script organizer.">
+  <meta name="theme-color" content="#f3f4f8">
   <title>Voiceover Desk</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,13 +16,20 @@
         <h1>Voiceover Desk</h1>
         <p class="sub">Organize scenes, speakers and narration in one place.</p>
       </div>
-      <button id="exportBtn" class="primary">Export script (.txt)</button>
+      <div class="header-actions">
+        <button id="backupBtn" type="button">Backup JSON</button>
+        <button id="exportBtn" class="primary" type="button">Export script (.txt)</button>
+      </div>
     </header>
 
     <section class="panel">
       <div class="section-head">
         <div><h2>Your script</h2><p>Add a scene, choose the speaker, and write the exact line.</p></div>
-        <button id="addBtn">+ Add scene</button>
+        <button id="addBtn" type="button">+ Add scene</button>
+      </div>
+      <div class="import-row">
+        <label class="import-label" for="importInput">Restore from JSON backup</label>
+        <input id="importInput" type="file" accept="application/json,.json">
       </div>
       <div id="sceneList" class="scene-list" aria-live="polite"></div>
       <p id="emptyState" class="empty">No scenes yet. Select “Add scene” to start your script.</p>
@@ -29,7 +37,8 @@
 
     <footer>
       <span id="sceneCount">0 scenes</span>
-      <span>Drafts are saved in this browser on this device.</span>
+      <span id="saveStatus" role="status" aria-live="polite">Ready.</span>
+      <span>Drafts stay in this browser on this device.</span>
     </footer>
   </main>
   <template id="sceneTemplate">
