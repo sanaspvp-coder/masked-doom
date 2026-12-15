@@ -13,3 +13,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check JavaScript syntax
         run: node --check app.js
+      - name: Check required app files and controls
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          const html = readFileSync("index.html", "utf8");
+          const js = readFileSync("app.js", "utf8");
+          const css = readFileSync("styles.css", "utf8");
+          const requiredIds = ["sceneList", "sceneCount", "wordCount", "saveStatus", "addBtn", "exportBtn", "dialogueExportBtn", "backupBtn", "importInput"];
+          for (const id of requiredIds) {
+            if (!html.includes(`id="${id}"`)) throw new Error(`Missing required HTML id: ${id}`);
+          }
+          for (const selector of ["#sceneList", "#sceneCount", "#wordCount", "#saveStatus", "#addBtn", "#exportBtn", "#dialogueExportBtn", "#backupBtn", "#importInput"]) {
+            if (!js.includes(selector)) throw new Error(`JavaScript does not reference required control: ${selector}`);
+          }
+          if (!html.includes('href="styles.css"') || !html.includes('src="app.js"')) throw new Error("HTML asset references are missing.");
+          if (!css.includes(".scene-actions")) throw new Error("Scene action styles are missing.");
+          console.log("Required app files and controls are present.");
+          NODE
